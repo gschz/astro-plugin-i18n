@@ -1,0 +1,19 @@
+---
+import T from '@gschz/astro-plugin-i18n/components/I18nText.astro';
+---
+
+<main class="container-custom flex flex-col items-center py-24 text-center">
+  <p class="text-6xl font-bold tracking-tight text-slate-900">404</p>
+  <h1 class="mt-4 text-2xl font-bold text-slate-900">
+    <T key="notFound.title" />
+  </h1>
+  <p class="mt-3 max-w-md text-slate-600">
+    <T key="notFound.message" />
+  </p>
+  <a
+    href="/"
+    class="mt-8 inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors"
+  >
+    <T key="notFound.backHome" />
+  </a>
+</main>

@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "pageTitle": "Inicio",
+    "description": "Plantilla minimalista con SSR i18n, namespaces, lazy loading y rutas por idioma."
+  },
+  "hero": {
+    "title": "astro-plugin-i18n",
+    "subtitle": "Internacionalización SSR-first para Astro. Integración directa con tipos opcionales y bundles por idioma."
+  },
+  "content": {
+    "heading": "Empieza aquí",
+    "body": "Esta plantilla viene configurada con {product} y dos idiomas (es, en). Edita los archivos de traducción en <code>src/locales/</code> y observa los cambios en caliente.",
+    "ctaBlog": "Leer el blog"
+  }
+}

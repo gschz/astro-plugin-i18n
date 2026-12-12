@@ -1,0 +1,31 @@
+---
+export const prerender = false;
+
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import BlogView from '~/views/BlogView.astro';
+import NotFoundView from '~/views/NotFoundView.astro';
+
+// The [...lang] catch-all also matches unknown paths: serve the 404 view
+// (with the current request language) when the segment is not supported.
+const { lang } = Astro.params;
+const supportedLangs = Astro.locals.i18n?.config?.supportedLangs ?? ['es', 'en'];
+const notFound = lang !== undefined && !supportedLangs.includes(lang);
+if (notFound) {
+  Astro.response.status = 404;
+}
+---
+
+{
+  notFound ? (
+    <BaseLayout titleKey="common:notFound.title">
+      <NotFoundView />
+    </BaseLayout>
+  ) : (
+    <BaseLayout
+      titleKey="blog:meta.pageTitle"
+      descriptionKey="blog:meta.description"
+    >
+      <BlogView />
+    </BaseLayout>
+  )
+}

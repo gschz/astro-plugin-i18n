@@ -1,0 +1,90 @@
+---
+import T from '@gschz/astro-plugin-i18n/components/I18nText.astro';
+import {
+  getLocalizedPath,
+  getCurrentLanguage,
+  getConfig,
+} from '@gschz/astro-plugin-i18n';
+
+const lang = getCurrentLanguage(Astro.locals);
+const config = Astro.locals.i18n?.config || getConfig();
+const supportedLangs = config.supportedLangs ?? ['es'];
+
+const [homeHref, blogHref] = [
+  getLocalizedPath('/', lang, config),
+  getLocalizedPath('/blog', lang, config),
+];
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-slate-200 bg-white/80"
+  style="backdrop-filter: blur(8px);"
+>
+  <div class="container-custom flex items-center justify-between h-16">
+    <a
+      href={homeHref}
+      class="font-semibold text-slate-900 hover:text-slate-600 transition-colors"
+    >
+      <T key="nav.brand" />
+    </a>
+    <nav class="flex items-center gap-6" aria-label="Main">
+      <a
+        href={homeHref}
+        class="text-sm text-slate-600 hover:text-slate-900 transition-colors"
+        ><T key="nav.home" /></a
+      >
+      <a
+        href={blogHref}
+        class="text-sm text-slate-600 hover:text-slate-900 transition-colors"
+        ><T key="nav.blog" /></a
+      >
+      <div class="flex items-center gap-1" aria-label="Language switcher">
+        {
+          supportedLangs.map((code) => (
+            <button
+              type="button"
+              data-lang-switcher={code}
+              aria-current={code === lang ? 'true' : undefined}
+              class:list={[
+                'rounded px-2 py-1 text-xs font-semibold uppercase transition-colors',
+                code === lang
+                  ? 'bg-slate-900 text-white'
+                  : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900',
+              ]}
+            >
+              {code}
+            </button>
+          ))
+        }
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { changeLanguage } from '@gschz/astro-plugin-i18n/client';
+
+  document.querySelectorAll<HTMLElement>('[data-lang-switcher]').forEach((button) => {
+    button.addEventListener('click', () => {
+      if (button.dataset.langSwitcher) {
+        void changeLanguage(button.dataset.langSwitcher);
+      }
+    });
+  });
+
+  // Keep the switcher's active state in sync after reactive language changes.
+  document.addEventListener('languagechange', (event) => {
+    const lang = (event as CustomEvent).detail?.language;
+    document.querySelectorAll<HTMLElement>('[data-lang-switcher]').forEach((button) => {
+      const active = button.dataset.langSwitcher === lang;
+      if (active) {
+        button.setAttribute('aria-current', 'true');
+      } else {
+        button.removeAttribute('aria-current');
+      }
+      button.classList.toggle('bg-slate-900', active);
+      button.classList.toggle('text-white', active);
+      button.classList.toggle('text-slate-500', !active);
+    });
+  });
+</script>

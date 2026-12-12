@@ -1,0 +1,17 @@
+---
+import T from '@gschz/astro-plugin-i18n/components/I18nText.astro';
+---
+
+<section class="py-16 sm:py-24">
+  <T
+    key="home:hero.title"
+    element="h1"
+    class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl"
+  />
+  <T
+    key="home:hero.subtitle"
+    element="p"
+    values={{ product: '@gschz/astro-plugin-i18n' }}
+    class="mt-4 max-w-2xl text-lg leading-relaxed text-slate-500"
+  />
+</section>

@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "pageTitle": "Blog",
+    "description": "Página de ejemplo que muestra traducciones SSR, pluralización e interpolación."
+  },
+  "title": "Blog",
+  "intro": "Esta página demuestra las capacidades principales del plugin: traducciones SSR, pluralización e interpolación.",
+  "interpolation": {
+    "title": "Interpolación",
+    "body": "Inserta valores dinámicos en las traducciones con placeholders como <code>{name}</code> y <code>{count}</code>."
+  },
+  "plural": {
+    "title": "Pluralización",
+    "body": "Usa categorías CLDR con <code>Intl.PluralRules</code>.",
+    "example_zero": "Sin elementos",
+    "example_one": "1 elemento",
+    "example_other": "{count} elementos"
+  }
+}

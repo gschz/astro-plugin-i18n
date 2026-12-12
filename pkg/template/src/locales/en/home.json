@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "pageTitle": "Home",
+    "description": "Minimal project template with SSR i18n, namespaces, lazy loading and locale-aware routes."
+  },
+  "hero": {
+    "title": "astro-plugin-i18n",
+    "subtitle": "SSR-first internationalization for Astro. Drop-in integration with optional typings and per-language bundles."
+  },
+  "content": {
+    "heading": "Get started",
+    "body": "This template is set up with {product} and two languages (es, en). Edit the translation files under <code>src/locales/</code> and watch them update via HMR.",
+    "ctaBlog": "Read the blog"
+  }
+}

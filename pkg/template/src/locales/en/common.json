@@ -1,0 +1,25 @@
+{
+  "layout": {
+    "titleSuffix": "| astro-plugin-i18n"
+  },
+  "nav": {
+    "brand": "astro-plugin-i18n",
+    "home": "Home",
+    "blog": "Blog"
+  },
+  "footer": {
+    "madeWith": "Minimal project template",
+    "copyright": "© {year} MIT"
+  },
+  "greeting": "Hello {name}, you have {count} pending messages.",
+  "notFound": {
+    "title": "Page not found",
+    "message": "The page you are looking for does not exist or was moved.",
+    "backHome": "Back to home"
+  },
+  "notifications": {
+    "count_zero": "No notifications",
+    "count_one": "You have {count} notification",
+    "count_other": "You have {count} notifications"
+  }
+}

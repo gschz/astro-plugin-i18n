@@ -1,0 +1,12 @@
+---
+export const prerender = false;
+
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import NotFoundView from '~/views/NotFoundView.astro';
+
+Astro.response.status = 404;
+---
+
+<BaseLayout titleKey="common:notFound.title">
+  <NotFoundView />
+</BaseLayout>

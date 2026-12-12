@@ -1,0 +1,51 @@
+---
+import T from '@gschz/astro-plugin-i18n/components/I18nText.astro';
+import {
+  getLocalizedPath,
+  getCurrentLanguage,
+  getConfig,
+} from '@gschz/astro-plugin-i18n';
+
+const lang = getCurrentLanguage(Astro.locals);
+const config = Astro.locals.i18n?.config || getConfig();
+const year = String(new Date().getFullYear());
+
+const [homeHref, blogHref] = [
+  getLocalizedPath('/', lang, config),
+  getLocalizedPath('/blog', lang, config),
+];
+---
+
+<footer class="mt-auto border-t border-slate-100 py-8">
+  <div
+    class="container-custom flex flex-col items-center gap-4 sm:flex-row sm:justify-between"
+  >
+    <p class="text-sm text-slate-500">
+      <T key="footer.copyright" values={{ year }} />
+    </p>
+    <nav class="flex items-center gap-4 text-sm" aria-label="Footer">
+      <a
+        href={homeHref}
+        class="text-slate-500 hover:text-slate-900 transition-colors"
+        ><T key="nav.home" /></a
+      >
+      <a
+        href={blogHref}
+        class="text-slate-500 hover:text-slate-900 transition-colors"
+        ><T key="nav.blog" /></a
+      >
+      <a
+        href="https://github.com/gschz/astro-plugin-i18n"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-slate-500 hover:text-slate-900 transition-colors">GitHub</a
+      >
+      <a
+        href="https://www.npmjs.com/package/@gschz/astro-plugin-i18n"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-slate-500 hover:text-slate-900 transition-colors">npm</a
+      >
+    </nav>
+  </div>
+</footer>

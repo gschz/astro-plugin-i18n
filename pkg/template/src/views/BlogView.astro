@@ -1,0 +1,75 @@
+---
+import T from '@gschz/astro-plugin-i18n/components/I18nText.astro';
+import { translateAsync, getCurrentLanguage } from '@gschz/astro-plugin-i18n';
+
+const lang = getCurrentLanguage(Astro.locals);
+const greeting = await translateAsync('greeting', {
+  lang,
+  values: { name: 'Gera', count: 3 },
+});
+---
+
+<main class="container-custom py-12 min-h-[calc(100vh-12rem)]">
+  <header class="mb-10">
+    <T
+      key="blog:title"
+      element="h1"
+      class="text-4xl font-bold tracking-tight text-slate-900"
+    />
+    <T
+      key="blog:intro"
+      element="p"
+      class="mt-3 max-w-2xl text-lg leading-relaxed text-slate-500"
+    />
+  </header>
+
+  <div class="space-y-8">
+    <section class="border border-slate-200 rounded-xl p-6">
+      <T
+        key="blog:interpolation.title"
+        element="h2"
+        class="text-xl font-bold tracking-tight text-slate-900"
+      />
+      <T
+        key="blog:interpolation.body"
+        element="p"
+        class="mt-2 text-base leading-relaxed text-slate-600"
+      />
+      <p
+        class="mt-3 text-sm text-slate-700 bg-slate-50 rounded-lg px-4 py-3 font-mono"
+      >
+        {greeting}
+      </p>
+    </section>
+
+    <section class="border border-slate-200 rounded-xl p-6">
+      <T
+        key="blog:plural.title"
+        element="h2"
+        class="text-xl font-bold tracking-tight text-slate-900"
+      />
+      <T
+        key="blog:plural.body"
+        element="p"
+        class="mt-2 text-base leading-relaxed text-slate-600"
+      />
+      <div class="mt-3 space-y-2">
+        <p
+          class="text-sm text-slate-700 bg-slate-50 rounded-lg px-4 py-3 font-mono"
+        >
+          <T key="blog:plural.example_zero" />
+        </p>
+        <p
+          class="text-sm text-slate-700 bg-slate-50 rounded-lg px-4 py-3 font-mono"
+        >
+          <T key="notifications.count" values={{ count: 1 }} />
+        </p>
+        <p
+          class="text-sm text-slate-700 bg-slate-50 rounded-lg px-4 py-3 font-mono"
+        >
+          <T key="notifications.count" values={{ count: 5 }} />
+        </p>
+      </div>
+    </section>
+  </div>
+</main>
