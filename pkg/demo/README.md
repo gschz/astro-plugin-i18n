@@ -104,7 +104,7 @@ The demo validates options through the published Zod schema:
 import { i18nPluginOptionsSchema } from '@gschz/astro-plugin-i18n/schema';
 ```
 
-See `astro.config.mjs` for the full v1.4.10-rc.1 setup (SSR with `@astrojs/vercel`, Tailwind 4, multi-framework islands).
+See `astro.config.mjs` for the full setup (SSR with `@astrojs/vercel`, Tailwind 4, multi-framework islands).
 
 ## Production demo
 
